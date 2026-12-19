@@ -93,3 +93,13 @@ Lo actualiza la persona al cerrar cada tarea (el agente NO lo edita salvo pedido
 - Resultado en ambos: example.com → 200 OK (577 bytes); expired.badssl.com → error "certificate expired".
 - APK debug aarch64: 335.321.748 bytes (+43.608.768 vs la 1.5e).
 - Spike temporal: src-tauri/src/https_spike.rs, borrar en la Fase 3.
+
+## Cierre 1.6c — Supabase: login, push y pull (2026-12-19)
+- Probado en escritorio (Ubuntu) y en el Motorola edge 50 fusion: `config saved host=<solo host>`, `login ok`, `push ok status=201`, pull con cursor (server_updated_at, id).
+- Escritorio: 1er pull count=1; 2do pull count=0 con el mismo cursor. Android: 1er pull count=3 (1 fila de la compu + 2 del teléfono); 2do pull count=0. Cursor con huso `+00:00` codificado como `%2B00%3A00` por reqwest.
+- Login con contraseña mala: status=400 invalid_credentials, sin el email en el log. Pull sin sesión: "no hay sesión iniciada".
+- Diseño: SyncState con Mutex (config, token, cursor) + un reqwest::Client (rustls + webpki-roots, timeout 10 s) registrado con manage; comandos async en sync_spike.rs. Config en supabase_config.json (app_data_dir); token y cursor solo en memoria.
+- Esquema remoto: tabla public.sync_notes con RLS (select/insert/update), updated_at del cliente y server_updated_at del servidor como cursor.
+- APK debug aarch64: 337.027.700 bytes. Hay 3 filas de prueba en sync_notes (limpiar en la Fase 3).
+- No visto en logs: la compu trayendo las filas del teléfono (mismo código y usuario).
+- Spike temporal: sync_spike.rs y SyncSpike.tsx, borrar o evolucionar en la Fase 3 (y mover sus textos al archivo de strings).

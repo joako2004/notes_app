@@ -84,3 +84,11 @@ Las decisiones de esta lista NO se discuten ni se cambian dentro de una tarea. C
 - Descartado: verificador de plataforma por defecto (rustls-platform-verifier). En Android exige inicializarlo por JNI.
 - Contras aceptados: no respeta CAs instaladas por la persona en el teléfono; las raíces solo se actualizan con una versión nueva de la app.
 - Plan B si hiciera falta: inicializar rustls-platform-verifier (JNI + Gradle), como tarea aparte.
+
+## Cierre 1.6c — Cliente de sync y autenticación
+- Cliente: HTTP directo con reqwest desde Rust, sin crates comunitarios de Supabase.
+- Login: email + contraseña en pantalla (POST /auth/v1/token?grant_type=password con apikey publishable). Sin magic link ni deep link.
+- Config: URL y clave publishable en supabase_config.json dentro de app_data_dir (sin plugins store/stronghold). La clave secret/service_role nunca va en la app. Token solo en memoria.
+- Llamadas a la tabla: apikey = publishable y Authorization: Bearer <access_token>. Upsert con Prefer: resolution=merge-duplicates. Pull con cursor (server_updated_at, id): or=(server_updated_at.gt.X,and(server_updated_at.eq.X,id.gt.Y)).
+- server_updated_at (timestamptz, lo fija el servidor) es solo el cursor de pull; updated_at (bigint segundos, lo fija el cliente) decide la edición más reciente.
+- Sin decidir (Fase 3): persistencia de sesión, refresco del token, resolución de conflictos y la integración con el SQLite local.
