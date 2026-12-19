@@ -1,6 +1,7 @@
 mod db_spike;
 pub mod widget_refresh;
 mod https_spike;
+mod sync_spike;
 
 use tauri::Manager;
 
@@ -17,11 +18,18 @@ pub fn run() {
         .setup(|app| {
             let pool = tauri::async_runtime::block_on(db_spike::init(app.handle()))?;
             app.manage(pool);
+            app.manage(sync_spike::SyncState::new().map_err(std::io::Error::other)?);
             // Lanzar spike HTTPS una sola vez al iniciar
             tauri::async_runtime::spawn(https_spike::run());
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![greet])
+        .invoke_handler(tauri::generate_handler![
+            greet,
+            sync_spike::sync_spike_save_config,
+            sync_spike::sync_spike_login,
+            sync_spike::sync_spike_push,
+            sync_spike::sync_spike_pull
+        ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
