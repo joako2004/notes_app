@@ -3,6 +3,7 @@ import reactLogo from "./assets/react.svg";
 import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
 import { SyncSpike } from "./SyncSpike";
+import { GcalSpike } from "./GcalSpike";
 
 function App() {
   const [greetMsg, setGreetMsg] = useState("");
@@ -31,6 +32,7 @@ function App() {
       <p>Click on the Tauri, Vite, and React logos to learn more.</p>
 
       <SyncSpike />
+      <GcalSpike />
       <form
         className="row"
         onSubmit={(e) => {
