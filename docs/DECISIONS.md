@@ -92,3 +92,11 @@ Las decisiones de esta lista NO se discuten ni se cambian dentro de una tarea. C
 - Llamadas a la tabla: apikey = publishable y Authorization: Bearer <access_token>. Upsert con Prefer: resolution=merge-duplicates. Pull con cursor (server_updated_at, id): or=(server_updated_at.gt.X,and(server_updated_at.eq.X,id.gt.Y)).
 - server_updated_at (timestamptz, lo fija el servidor) es solo el cursor de pull; updated_at (bigint segundos, lo fija el cliente) decide la edición más reciente.
 - Sin decidir (Fase 3): persistencia de sesión, refresco del token, resolución de conflictos y la integración con el SQLite local.
+
+## Cierre 1.7a — Decisiones de Google Calendar en escritorio (2026-12-23)
+- Cliente OAuth "Desktop app", redirección loopback http://127.0.0.1:\<puerto libre>, PKCE S256, scope único calendar.events, access_type=offline y prompt=consent. Funcionó contra Google real.
+- Tokens y syncToken solo en memoria; la persistencia se decide en la Fase 3 / 1.7b junto con la de Supabase.
+- El código envía client_secret en el intercambio de tokens y funcionó; NO verificado si Google lo exige para clientes Desktop con PKCE.
+- Proyecto de Google Cloud en producción sin verificar (advertencia de app no verificada al loguearse).
+- Android: loopback está deprecado y los esquemas URI propios no se soportan; el camino se decide en la 1.7b.
+- Spikes temporales a borrar o evolucionar en Fase 3 / 8: gcal_spike.rs y GcalSpike.tsx (mover textos al archivo de strings).

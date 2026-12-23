@@ -103,3 +103,8 @@ Lo actualiza la persona al cerrar cada tarea (el agente NO lo edita salvo pedido
 - APK debug aarch64: 337.027.700 bytes. Hay 3 filas de prueba en sync_notes (limpiar en la Fase 3).
 - No visto en logs: la compu trayendo las filas del teléfono (mismo código y usuario).
 - Spike temporal: sync_spike.rs y SyncSpike.tsx, borrar o evolucionar en la Fase 3 (y mover sus textos al archivo de strings).
+
+## Cierre 1.7a — Google Calendar en escritorio (2026-12-23)
+Probado a mano contra Google real: login con Google (loopback + PKCE), lectura completa (15 eventos, con syncToken), alta de evento (status 200), lectura incremental (1 cambio; luego 0), edición desde la web (trae el título nuevo) y borrado (llega con status cancelled y start/end vacíos). Un intento de login abandonado venció a los 120 s sin invalidar la sesión activa.
+No probado: access_denied; si "Iniciar sesión" funciona sin volver a pegar la configuración; refresh de token (sin vencimiento en la prueba) y 410 del syncToken.
+Hallazgos: (1) la UI no muestra con qué cuenta de Google quedó conectada (confundió la prueba); (2) los errores del login en segundo plano solo se ven en el log de Rust; (3) la UI no precarga gcal_config.json; (4) sin sesión y sin syncToken, "Leer cambios" avisa primero del syncToken; (5) el client secret queda en texto plano en gcal_config.json (aceptado en spike). En Android los 5 comandos son stubs (tarea 1.7b).

@@ -84,3 +84,5 @@ Cada fase se divide en tareas mínimas (un objetivo, archivos permitidos cerrado
 - Pendiente (sin bloquear): pruebas en el Motorola (ver STATUS) y ordenar las líneas agregadas al final de este archivo.
 - Cierre 1.6b ✔ HTTPS desde Rust (rustls + raíces embebidas). Recordatorio: borrar src-tauri/src/https_spike.rs en la Fase 3.
 - Cierre 1.6c ✔ Supabase: login, push y pull. Recordatorio: borrar o evolucionar src-tauri/src/sync_spike.rs y src/SyncSpike.tsx en la Fase 3.
+
+- Cierre 1.7a ✔ — spike de Google Calendar en escritorio probado (OAuth PKCE, lectura completa, alta, incremental, edición y borrado). Próxima: 1.7b (Android).
